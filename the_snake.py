@@ -42,6 +42,7 @@ clock = pygame.time.Clock()
 # Тут опишите все классы игры.
 class GameObject:
     """Класс для игрового объекта"""
+
     def __init__(self, c=None):
         """Инициация объекта"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
@@ -54,6 +55,7 @@ class GameObject:
 
 class Apple(GameObject):
     """Яблоко"""
+
     def __init__(self):
         """Инициация яблока в рандомной точке"""
         super().__init__(APPLE_COLOR)
@@ -79,6 +81,7 @@ class Apple(GameObject):
 
 class Snake(GameObject):
     """Питон"""
+
     def __init__(self):
         """Инициация питона"""
         super().__init__(SNAKE_COLOR)
@@ -87,7 +90,6 @@ class Snake(GameObject):
         self.next_direction = None
         self.positions = [self.position]
         self.last = None
-
 
     def draw(self):
         """Отрисовка питона"""
@@ -106,14 +108,13 @@ class Snake(GameObject):
             last_rect = pygame.Rect(self.last, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, BOARD_BACKGROUND_COLOR, last_rect)
 
-
     # Метод обновления направления после нажатия на кнопку
+
     def update_direction(self):
         """Обновление движения питона"""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
-
 
     def move(self):
         """Движение питона"""
@@ -134,11 +135,9 @@ class Snake(GameObject):
         if new_position in self.positions[1:]:
             self.reset()
 
-
     def get_head_position(self):
         """Позиция головы"""
         return self.positions[0]
-    
 
     def reset(self):
         """Сбрасывает змейку"""
@@ -169,7 +168,6 @@ def handle_keys(game_object):
 
 def main():
     """Основной код игры"""
-
     # Инициализация PyGame:
     pygame.init()
     # Тут нужно создать экземпляры классов.
@@ -191,4 +189,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
