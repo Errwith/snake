@@ -65,10 +65,16 @@ class Apple(GameObject):
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
-    def randomize_position(self):
+    def randomize_position(self, snake_positions=[]):
         """Перемещение яблока в случайную позицию"""
-        self.position = (randint(0, GRID_WIDTH - 1) * GRID_SIZE,
-                         randint(0, GRID_HEIGHT - 1) * GRID_SIZE)
+        while True:
+            new_position = (
+                randint(0, GRID_WIDTH - 1) * GRID_SIZE,
+                randint(0, GRID_HEIGHT - 1) * GRID_SIZE
+            )
+            if new_position not in snake_positions:
+                self.position = new_position
+                break
 
 
 class Snake(GameObject):
@@ -177,7 +183,7 @@ def main():
         snake.move()
         if snake.get_head_position() == apple.position:
             snake.positions.append(snake.get_head_position())
-            apple.randomize_position()
+            apple.randomize_position(snake.positions)
         snake.draw()
         apple.draw()
         pygame.display.update()
